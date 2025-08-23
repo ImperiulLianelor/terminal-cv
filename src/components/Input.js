@@ -1,5 +1,15 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
+
+const blinkAnimation = keyframes`
+  50% { opacity: 0; }
+`;
+
+const LoadingText = styled.span`
+  margin-left: 10px;
+  color: ${({ theme }) => theme.colors.yellow};
+  animation: ${blinkAnimation} 1.5s step-end infinite;
+`;
 
 const InputContainer = styled.div`
   display: flex;
@@ -21,19 +31,21 @@ const StyledInput = styled.input`
   outline: none;
 `;
 
-// Wrap the component in React.forwardRef
-const Input = React.forwardRef(({ value, onChange, onKeyDown }, ref) => (
+// --- FIX: Add 'username' to the list of props here ---
+const Input = React.forwardRef(({ value, onChange, onKeyDown, isLoading, username }, ref) => (
     <InputContainer>
-        <Prompt>guest@portfolio:~$</Prompt>
+        {/* --- FIX: Use the 'username' prop in the prompt --- */}
+        <Prompt>{username}@portfolio:~$</Prompt>
         <StyledInput
-            // Use the forwarded ref here
             ref={ref}
             type="text"
             value={value}
             onChange={onChange}
             onKeyDown={onKeyDown}
             autoFocus
+            disabled={isLoading}
         />
+        {isLoading && <LoadingText>fetching data...</LoadingText>}
     </InputContainer>
 ));
 

@@ -1,35 +1,61 @@
-import React from 'react';
-import styled from 'styled-components';
-import { TypeAnimation } from 'react-type-animation';
+// src/components/Welcome.js
 
+import React, { useState, useEffect } from 'react';
+import styled from 'styled-components';
+
+
+const animationFrames = [
+   `
+    ████████╗███████╗██████╗ ███╗   ███╗██╗███╗   ██╗ █████╗ ██╗       ██████╗██╗   ██╗
+    ╚══██╔══╝██╔════╝██╔══██╗████╗ ████║██║████╗  ██║██╔══██╗██║      ██╔════╝██║   ██║
+       ██║   █████╗  ██████╔╝██╔████╔██║██║██╔██╗ ██║███████║██║█████╗██║     ██║   ██║
+       ██║   ██╔══╝  ██╔══██╗██║╚██╔╝██║██║██║╚██╗██║██╔══██║██║╚════╝██║     ╚██╗ ██╔╝
+       ██║   ███████╗██║  ██║██║ ╚═╝ ██║██║██║ ╚████║██║  ██║███████╗ ╚██████╗ ╚████╔╝ 
+       ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝  ╚═════╝  ╚═══╝ 
+   `
+]
 const AsciiArt = styled.pre`
   color: ${({ theme }) => theme.colors.primary};
   margin-bottom: 20px;
+  /* Left-aligning works better for a horizontal scroll */
+  text-align: center; 
+  /* Prevent the text from wrapping to a new line */
+  white-space: pre; 
+  overflow: hidden; /* Hide any characters that might overflow */
+  font-family: monospace;
+  font-weight: bold;
 `;
 
-const WelcomeText = () => (
-    <div>
-        <AsciiArt>
-{`
- __  __   __   __  __  __  __
-|  \\/  | /  \\ |  \\|  ||  \\/  |
-| |\\/| |/ /\\ \\| |\\| || |\\/| |
-| |  | / ____ \\ |  | || |  | |
-|_|  |_/_/    \\_\\_|  |_||_|  |_|
-`}
-        </AsciiArt>
-        <TypeAnimation
-            sequence={[
-                'Welcome to my Interactive CV!',
-                2000,
-                "Type 'help' to see a list of available commands.",
-                2000,
-            ]}
-            wrapper="div"
-            cursor={true}
-            repeat={Infinity}
-        />
-    </div>
-);
+const WelcomeText = styled.div`
+  /* Aligning this left to match the animation */
+  text-align: left;
+`;
 
-export default WelcomeText;
+const Welcome = () => {
+    const [frameIndex, setFrameIndex] = useState(0);
+
+    useEffect(() => {
+        // A faster speed feels more like a data stream
+        const animationSpeed = 120;
+
+        const interval = setInterval(() => {
+            setFrameIndex(prevIndex => (prevIndex + 1) % animationFrames.length);
+        }, animationSpeed);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    return (
+        <div>
+            <AsciiArt>
+                {animationFrames[frameIndex]}
+            </AsciiArt>
+            <WelcomeText>
+                Welcome to my Interactive CV!
+                <div>Type `help` to see a list of available commands.</div>
+            </WelcomeText>
+        </div>
+    );
+};
+
+export default Welcome;

@@ -19,7 +19,7 @@ const Prompt = styled.span`
   margin-right: 10px;
 `;
 
-const Output = ({ history }) => {
+const Output = ({ history, username }) => {
     const renderContent = (content) => {
         // === THIS IS THE NEW LOGIC ===
         // If the content is a string, use dangerouslySetInnerHTML
@@ -43,7 +43,7 @@ const Output = ({ history }) => {
                     >
                         {item.type === 'command' ? (
                             <CommandOutput>
-                                <Prompt>guest@portfolio:~$</Prompt>
+                                <Prompt>{username}@portfolio:~$</Prompt>
                                 <span>{item.content}</span>
                             </CommandOutput>
                         ) : (
