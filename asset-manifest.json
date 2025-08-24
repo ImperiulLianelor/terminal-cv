@@ -1,0 +1,10 @@
+{
+  "files": {
+    "main.js": "/terminal-cv/static/js/main.feaaafed.js",
+    "index.html": "/terminal-cv/index.html",
+    "main.feaaafed.js.map": "/terminal-cv/static/js/main.feaaafed.js.map"
+  },
+  "entrypoints": [
+    "static/js/main.feaaafed.js"
+  ]
+}
